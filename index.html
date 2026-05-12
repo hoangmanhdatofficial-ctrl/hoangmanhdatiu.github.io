@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Premium | IELTS Prep</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1b5e20;
+            --primary-light: #4c8c4a;
+            --primary-dark: #003300;
+            --bg-color: #f4f7f6;
+            --surface: #ffffff;
+            --surface-hover: #f8faf9;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --border: #e2e8f0;
+            --danger: #e53e3e;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --primary: #4c8c4a;
+            --primary-light: #80c879;
+            --primary-dark: #1b5e20;
+            --bg-color: #1a202c;
+            --surface: #2d3748;
+            --surface-hover: #4a5568;
+            --text-main: #f7fafc;
+            --text-muted: #a0aec0;
+            --border: #4a5568;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body { background-color: var(--bg-color); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; transition: var(--transition); }
+
+        /* Sidebar */
+        .sidebar { width: 260px; background-color: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px 0; z-index: 10; transition: var(--transition); }
+        .logo { padding: 0 20px 20px; font-size: 24px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+        .nav-list { list-style: none; flex: 1; overflow-y: auto; }
+        .nav-item { padding: 12px 20px; margin: 5px 15px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 15px; color: var(--text-muted); font-weight: 500; transition: var(--transition); }
+        .nav-item:hover, .nav-item.active { background-color: var(--primary); color: white; }
+        .nav-item i { width: 20px; text-align: center; font-size: 18px; }
+        
+        /* Pomodoro Widget */
+        .pomodoro-widget { margin: 15px; padding: 15px; background: var(--surface-hover); border-radius: var(--radius); border: 1px solid var(--border); text-align: center; }
+        .pomodoro-widget h4 { font-size: 14px; margin-bottom: 10px; color: var(--text-muted); }
+        .timer { font-size: 24px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+        .pomo-controls button { background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; margin: 0 5px; transition: var(--transition); }
+        .pomo-controls button:hover { color: var(--primary); }
+
+        /* Main Content */
+        .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+        .topbar { height: 70px; background-color: var(--surface); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 30px; }
+        .page-title { font-size: 20px; font-weight: 600; }
+        .topbar-actions { display: flex; align-items: center; gap: 20px; }
+        .icon-btn { background: none; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer; transition: var(--transition); }
+        .icon-btn:hover { color: var(--primary); }
+        .user-profile { display: flex; align-items: center; gap: 10px; }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; background-color: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+
+        .content-area { flex: 1; padding: 30px; overflow-y: auto; }
+        .view { display: none; animation: fadeIn 0.4s ease; }
+        .view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Generic UI Elements */
+        .card { background: var(--surface); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); border: 1px solid var(--border); transition: var(--transition); }
+        .card:hover { box-shadow: var(--shadow-hover); }
+        .btn { padding: 10px 20px; border-radius: 8px; border: none; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition); }
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-primary:hover { background-color: var(--primary-dark); }
+        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+        .btn-danger { background-color: var(--danger); color: white; }
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+        input, select, textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-color); color: var(--text-main); font-family: inherit; margin-bottom: 15px; outline: none; transition: var(--transition); }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(27, 94, 32, 0.2); }
+        .header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
+
+        /* Dashboard specific */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { text-align: center; }
+        .stat-icon { font-size: 32px; color: var(--primary); margin-bottom: 10px; }
+        .stat-value { font-size: 28px; font-weight: 700; margin-bottom: 5px; }
+        .stat-label { color: var(--text-muted); font-size: 14px; }
+
+        /* Vocab specific */
+        .vocab-card { position: relative; }
+        .vocab-word { font-size: 20px; font-weight: 600; color: var(--primary); margin-bottom: 5px; display: flex; justify-content: space-between; }
+        .vocab-ipa { font-size: 14px; color: var(--text-muted); font-style: italic; margin-bottom: 10px; }
+        .vocab-pos { font-size: 12px; background: var(--bg-color); padding: 2px 8px; border-radius: 10px; color: var(--primary); font-weight: 500; }
+        .vocab-meaning { font-size: 16px; font-weight: 500; margin: 10px 0; }
+        .vocab-example { font-size: 14px; color: var(--text-muted); border-left: 3px solid var(--primary); padding-left: 10px; margin-top: 10px; }
+        .vocab-actions { display: flex; gap: 10px; margin-top: 15px; border-top: 1px solid var(--border); padding-top: 15px; }
+
+        /* Flashcard specific */
+        .fc-container { perspective: 1000px; width: 100%; max-width: 500px; height: 350px; margin: 40px auto; }
+        .fc-card { width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer; position: relative; border-radius: var(--radius); box-shadow: var(--shadow); }
+        .fc-card.flipped { transform: rotateY(180deg); }
+        .fc-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--surface); border-radius: var(--radius); padding: 30px; text-align: center; border: 1px solid var(--border); }
+        .fc-back { transform: rotateY(180deg); background: var(--primary); color: white; }
+        .fc-controls { display: flex; justify-content: center; gap: 20px; margin-top: 30px; }
+
+        /* Quiz specific */
+        .quiz-container { max-width: 600px; margin: 0 auto; background: var(--surface); padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow); }
+        .quiz-question { font-size: 24px; font-weight: 600; text-align: center; margin-bottom: 30px; color: var(--primary); }
+        .quiz-options { display: flex; flex-direction: column; gap: 15px; }
+        .quiz-option { padding: 15px; background: var(--bg-color); border: 2px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: 500; transition: var(--transition); text-align: center; }
+        .quiz-option:hover { border-color: var(--primary); background: var(--surface-hover); }
+        .quiz-option.correct { background: var(--success); color: white; border-color: var(--success); }
+        .quiz-option.wrong { background: var(--danger); color: white; border-color: var(--danger); }
+        .quiz-result { text-align: center; display: none; }
+
+        /* Modals */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 100; opacity: 0; transition: opacity 0.3s; }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content { background: var(--surface); padding: 30px; border-radius: var(--radius); width: 100%; max-width: 500px; transform: translateY(-20px); transition: transform 0.3s; max-height: 90vh; overflow-y: auto; }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 20px; font-weight: 600; }
+        .modal-close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-muted); }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .sidebar { position: fixed; left: -260px; height: 100vh; box-shadow: var(--shadow); }
+            .sidebar.open { left: 0; }
+            .topbar-actions .menu-toggle { display: block; }
+            .content-area { padding: 15px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+        .menu-toggle { display: none; }
+        @media (min-width: 769px) { .menu-toggle { display: none !important; } }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo"><i class="fa-solid fa-leaf"></i> LexiLearn</div>
+        <ul class="nav-list">
+            <li class="nav-item active" data-target="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</li>
+            <li class="nav-item" data-target="units"><i class="fa-solid fa-book"></i> Quản lý Unit</li>
+            <li class="nav-item" data-target="vocab"><i class="fa-solid fa-spell-check"></i> Từ vựng</li>
+            <li class="nav-item" data-target="flashcard"><i class="fa-solid fa-layer-group"></i> Flashcards</li>
+            <li class="nav-item" data-target="quiz"><i class="fa-solid fa-gamepad"></i> Quiz Mode</li>
+            <li class="nav-item" data-target="grammar"><i class="fa-solid fa-pen-nib"></i> Ngữ pháp</li>
+            <li class="nav-item" data-target="review"><i class="fa-solid fa-rotate-right"></i> Ôn tập</li>
+            <li class="nav-item" data-target="settings"><i class="fa-solid fa-gear"></i> Cài đặt</li>
+        </ul>
+        
+        <div class="pomodoro-widget">
+            <h4><i class="fa-solid fa-clock"></i> Pomodoro</h4>
+            <div class="timer" id="pomo-time">25:00</div>
+            <div class="pomo-controls">
+                <button id="pomo-start"><i class="fa-solid fa-play"></i></button>
+                <button id="pomo-pause"><i class="fa-solid fa-pause"></i></button>
+                <button id="pomo-reset"><i class="fa-solid fa-rotate-left"></i></button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div class="topbar-actions">
+                <button class="icon-btn menu-toggle" id="menu-btn"><i class="fa-solid fa-bars"></i></button>
+                <h2 class="page-title" id="page-title">Dashboard</h2>
+            </div>
+            <div class="topbar-actions">
+                <button class="icon-btn" id="theme-toggle" title="Đổi giao diện"><i class="fa-solid fa-moon"></i></button>
+                <div class="user-profile">
+                    <div class="avatar">D</div>
+                    <span style="font-weight: 500; display: none; @media(min-width: 768px){display:block;}">Dat's Space</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-area">
+            
+            <div id="view-dashboard" class="view active">
+                <div class="stats-grid">
+                    <div class="card stat-card">
+                        <i class="fa-solid fa-spell-check stat-icon"></i>
+                        <div class="stat-value" id="stat-total-words">0</div>
+                        <div class="stat-label">Tổng từ vựng</div>
+                    </div>
+                    <div class="card stat-card">
+                        <i class="fa-solid fa-check-double stat-icon"></i>
+                        <div class="stat-value" id="stat-learned">0</div>
+                        <div class="stat-label">Từ đã thuộc</div>
+                    </div>
+                    <div class="card stat-card">
+                        <i class="fa-solid fa-fire stat-icon" style="color: var(--danger);"></i>
+                        <div class="stat-value" id="stat-streak">0</div>
+                        <div class="stat-label">Ngày học liên tiếp (Streak)</div>
+                    </div>
+                    <div class="card stat-card">
+                        <i class="fa-solid fa-bullseye stat-icon" style="color: var(--warning);"></i>
+                        <div class="stat-value" id="stat-accuracy">0%</div>
+                        <div class="stat-label">Độ chính xác Quiz</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fa-solid fa-rocket"></i> Chào mừng quay trở lại!</h3>
+                    <p style="margin-top: 10px; color: var(--text-muted);">Hãy tiếp tục chinh phục mục tiêu IELTS và trau dồi kiến thức chuyên ngành hôm nay. Kiên trì là chìa khóa của thành công.</p>
+                </div>
+            </div>
+
+            <div id="view-units" class="view">
+                <div class="header-actions">
+                    <input type="text" id="search-unit" placeholder="Tìm kiếm Unit..." style="max-width: 300px; margin: 0;">
+                    <button class="btn btn-primary" onclick="openModal('unitModal')"><i class="fa-solid fa-plus"></i> Thêm Unit Mới</button>
+                </div>
+                <div class="grid-cards" id="unit-list"></div>
+            </div>
+
+            <div id="view-vocab" class="view">
+                <div class="header-actions">
+                    <div style="display: flex; gap: 10px; flex: 1; max-width: 500px;">
+                        <input type="text" id="search-vocab" placeholder="Tìm từ vựng..." style="margin: 0;">
+                        <select id="filter-unit-vocab" style="margin: 0; max-width: 200px;">
+                            <option value="all">Tất cả Unit</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('wordModal')"><i class="fa-solid fa-plus"></i> Thêm Từ Mới</button>
+                </div>
+                <div class="grid-cards" id="vocab-list"></div>
+            </div>
+
+            <div id="view-flashcard" class="view">
+                <div class="header-actions" style="justify-content: center;">
+                    <select id="fc-unit-select" style="max-width: 300px; margin: 0;">
+                        <option value="all">Tất cả từ vựng</option>
+                    </select>
+                </div>
+                <div id="fc-wrapper">
+                    <div class="fc-container">
+                        <div class="fc-card" id="fc-card">
+                            <div class="fc-face">
+                                <h2 id="fc-word" style="font-size: 32px; color: var(--primary); margin-bottom: 10px;">Word</h2>
+                                <p id="fc-ipa" style="color: var(--text-muted); font-style: italic;">/ipa/</p>
+                                <p style="margin-top: 20px; font-size: 14px; color: var(--text-muted);"><i class="fa-solid fa-hand-pointer"></i> Click để lật</p>
+                            </div>
+                            <div class="fc-face fc-back">
+                                <h3 id="fc-meaning" style="font-size: 24px; margin-bottom: 15px;">Ý nghĩa</h3>
+                                <p id="fc-pos" style="background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 8px; margin-bottom: 15px; font-size: 14px;">Loại từ</p>
+                                <p id="fc-example" style="font-style: italic; font-size: 16px;">"Ví dụ"</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fc-controls">
+                        <button class="btn btn-outline" id="fc-prev"><i class="fa-solid fa-arrow-left"></i> Trước</button>
+                        <button class="btn btn-primary" id="fc-play-audio" title="Nghe phát âm"><i class="fa-solid fa-volume-high"></i> Nghe</button>
+                        <button class="btn btn-outline" id="fc-next">Tiếp <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-quiz" class="view">
+                <div id="quiz-setup" class="card" style="max-width: 500px; margin: 0 auto; text-align: center;">
+                    <h3>Bắt đầu kiểm tra từ vựng</h3>
+                    <p style="color: var(--text-muted); margin: 15px 0;">Chọn Unit để làm bài Multiple Choice</p>
+                    <select id="quiz-unit-select"></select>
+                    <button class="btn btn-primary" id="btn-start-quiz" style="width: 100%; justify-content: center; margin-top: 15px;"><i class="fa-solid fa-play"></i> Bắt đầu</button>
+                </div>
+
+                <div id="quiz-active" class="quiz-container" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 20px; color: var(--text-muted);">
+                        <span id="quiz-progress">Câu 1/10</span>
+                        <span id="quiz-score">Điểm: 0</span>
+                    </div>
+                    <div class="quiz-question" id="quiz-q-text">Word</div>
+                    <div class="quiz-options" id="quiz-options-container">
+                        </div>
+                    <button class="btn btn-primary" id="btn-next-q" style="width: 100%; margin-top: 20px; display: none;">Câu tiếp theo <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <div id="quiz-result" class="quiz-container quiz-result">
+                    <h2><i class="fa-solid fa-trophy" style="color: var(--warning); font-size: 40px;"></i></h2>
+                    <h3 style="margin: 20px 0;">Hoàn thành!</h3>
+                    <p style="font-size: 18px; margin-bottom: 20px;">Điểm của bạn: <strong id="final-score" style="color: var(--primary);">0/0</strong></p>
+                    <button class="btn btn-outline" onclick="resetQuizSetup()">Làm lại</button>
+                </div>
+            </div>
+
+            <div id="view-grammar" class="view">
+                <div class="header-actions">
+                    <h2>Ghi chú ngữ pháp</h2>
+                    <button class="btn btn-primary" onclick="openModal('grammarModal')"><i class="fa-solid fa-plus"></i> Thêm Cấu Trúc</button>
+                </div>
+                <div class="grid-cards" id="grammar-list"></div>
+            </div>
+
+            <div id="view-review" class="view">
+                <div class="card" style="text-align: center; max-width: 600px; margin: 0 auto;">
+                    <h2><i class="fa-solid fa-dumbbell" style="color: var(--primary);"></i> Chế độ Ôn Tập</h2>
+                    <p style="color: var(--text-muted); margin: 15px 0;">Ôn lại những từ bạn chưa đánh dấu là "Đã thuộc" hoặc các từ khó (Favorite).</p>
+                    <div style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
+                        <button class="btn btn-primary" onclick="startReview('unlearned')">Ôn từ chưa thuộc</button>
+                        <button class="btn btn-outline" onclick="startReview('favorite')">Ôn từ đánh dấu sao</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-settings" class="view">
+                <div class="card" style="max-width: 600px; margin: 0 auto;">
+                    <h3 style="margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">Quản lý dữ liệu</h3>
+                    
+                    <div style="margin-bottom: 25px;">
+                        <p style="font-weight: 500; margin-bottom: 10px;">Sao lưu & Phục hồi (JSON)</p>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-primary" onclick="exportData()"><i class="fa-solid fa-download"></i> Tải dữ liệu xuống</button>
+                            <label class="btn btn-outline" style="cursor: pointer; margin: 0;">
+                                <i class="fa-solid fa-upload"></i> Tải dữ liệu lên
+                                <input type="file" id="import-file" accept=".json" style="display: none;" onchange="importData(event)">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 25px; border-top: 1px solid var(--border); padding-top: 20px;">
+                        <p style="font-weight: 500; margin-bottom: 10px; color: var(--danger);">Khu vực nguy hiểm</p>
+                        <button class="btn btn-danger" onclick="resetData()"><i class="fa-solid fa-trash"></i> Xóa toàn bộ dữ liệu & Reset</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="unitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="unitModalTitle">Thêm Unit Mới</span>
+                <button class="modal-close" onclick="closeModal('unitModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="hidden" id="unit-id">
+            <label>Tên Unit:</label>
+            <input type="text" id="unit-name" placeholder="VD: Unit 1: Environment">
+            <label>Mô tả:</label>
+            <textarea id="unit-desc" rows="3" placeholder="Ghi chú về Unit..."></textarea>
+            <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="saveUnit()">Lưu Unit</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="wordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="wordModalTitle">Thêm Từ Vựng</span>
+                <button class="modal-close" onclick="closeModal('wordModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="hidden" id="word-id">
+            <label>Chọn Unit:</label>
+            <select id="word-unit"></select>
+            <label>Từ tiếng Anh (*):</label>
+            <input type="text" id="word-en" placeholder="VD: Carbon footprint" required>
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <label>Phát âm (IPA):</label>
+                    <input type="text" id="word-ipa" placeholder="VD: /kɑːrbən ˈfʊtprɪnt/">
+                </div>
+                <div style="flex: 1;">
+                    <label>Loại từ:</label>
+                    <select id="word-pos">
+                        <option value="Noun">Noun (Danh từ)</option>
+                        <option value="Verb">Verb (Động từ)</option>
+                        <option value="Adj">Adjective (Tính từ)</option>
+                        <option value="Adv">Adverb (Trạng từ)</option>
+                        <option value="Phrase">Phrase (Cụm từ)</option>
+                    </select>
+                </div>
+            </div>
+            <label>Nghĩa tiếng Việt (*):</label>
+            <input type="text" id="word-vi" placeholder="VD: Dấu chân carbon">
+            <label>Câu ví dụ:</label>
+            <textarea id="word-ex" rows="2" placeholder="We need to reduce our carbon footprint."></textarea>
+            <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="saveWord()">Lưu Từ Vựng</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="grammarModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="grammarModalTitle">Thêm Cấu trúc Ngữ pháp</span>
+                <button class="modal-close" onclick="closeModal('grammarModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="hidden" id="grammar-id">
+            <label>Tên chủ điểm:</label>
+            <input type="text" id="grammar-name" placeholder="VD: Câu điều kiện loại 2">
+            <label>Công thức:</label>
+            <textarea id="grammar-formula" rows="2" placeholder="If + S + V(ed), S + would + V(inf)"></textarea>
+            <label>Ví dụ:</label>
+            <textarea id="grammar-ex" rows="2" placeholder="If I had money, I would invest in green energy."></textarea>
+            <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="saveGrammar()">Lưu Ngữ Pháp</button>
+        </div>
+    </div>
+
+    <script>
+        /* --- DỮ LIỆU MẶC ĐỊNH (MOCK DATA TỐI ƯU CHO IELTS & CHUYÊN NGÀNH) --- */
+        const defaultData = {
+            units: [
+                { id: 1, name: "Unit 1: Environment & Carbon", desc: "Từ vựng liên quan đến môi trường, biến đổi khí hậu và tín chỉ carbon." },
+                { id: 2, name: "Unit 2: Technology & AI", desc: "Ứng dụng của trí tuệ nhân tạo và công nghệ tự động hóa." },
+                { id: 3, name: "Unit 3: Law & Society", desc: "Thuật ngữ cơ bản về luật pháp, quy định và giải quyết tranh chấp." }
+            ],
+            words: [
+                { id: 1, unitId: 1, word: "Carbon footprint", ipa: "/ˈkɑːrbən ˈfʊtprɪnt/", pos: "Noun", meaning: "Lượng khí thải carbon (Dấu chân carbon)", example: "We must implement policies to reduce our national carbon footprint.", learned: false, fav: true },
+                { id: 2, unitId: 1, word: "Emission", ipa: "/ɪˈmɪʃən/", pos: "Noun", meaning: "Khí thải, sự phát thải", example: "Greenhouse gas emissions are heavily regulated by environmental laws.", learned: true, fav: false },
+                { id: 3, unitId: 1, word: "Mitigate", ipa: "/ˈmɪtɪɡeɪt/", pos: "Verb", meaning: "Làm giảm nhẹ, làm dịu bớt", example: "Carbon credits are used to mitigate the environmental impact of factories.", learned: false, fav: true },
+                { id: 4, unitId: 2, word: "Artificial Intelligence", ipa: "/ˌɑːrtɪˈfɪʃəl ɪnˈtɛlɪdʒəns/", pos: "Noun", meaning: "Trí tuệ nhân tạo (AI)", example: "Artificial Intelligence can streamline legal research processes.", learned: true, fav: false },
+                { id: 5, unitId: 2, word: "Algorithm", ipa: "/ˈælɡərɪðəm/", pos: "Noun", meaning: "Thuật toán", example: "The platform uses a complex algorithm to resolve minor land disputes.", learned: false, fav: false },
+                { id: 6, unitId: 3, word: "Dispute", ipa: "/dɪˈspjuːt/", pos: "Noun", meaning: "Cuộc tranh chấp, sự bất đồng", example: "Alternative dispute resolution is becoming more common in economic law.", learned: false, fav: true },
+                { id: 7, unitId: 3, word: "Compliance", ipa: "/kəmˈplaɪəns/", pos: "Noun", meaning: "Sự tuân thủ", example: "Ensuring compliance with environmental regulations is mandatory for corporations.", learned: false, fav: false }
+            ],
+            grammar: [
+                { id: 1, title: "Câu điều kiện hỗn hợp (Mixed Conditionals)", formula: "If + S + had + PII, S + would + V(inf)", example: "If the government had implemented the carbon tax earlier, the air quality would be better now." }
+            ],
+            stats: {
+                lastLogin: new Date().toISOString().split('T')[0],
+                streak: 1,
+                quizTaken: 0,
+                quizCorrect: 0
+            },
+            settings: {
+                theme: 'light'
+            }
+        };
+
+        /* --- STATE MANAGEMENT --- */
+        let appData = JSON.parse(localStorage.getItem('lexiLearnData'));
+        
+        function initData() {
+            if (!appData) {
+                appData = JSON.parse(JSON.stringify(defaultData));
+                saveToLocal();
+            } else {
+                // Update streak logic
+                const today = new Date().toISOString().split('T')[0];
+                const lastDate = new Date(appData.stats.lastLogin);
+                const currDate = new Date(today);
+                const diffTime = Math.abs(currDate - lastDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+                
+                if (diffDays === 1) {
+                    appData.stats.streak += 1;
+                } else if (diffDays > 1) {
+                    appData.stats.streak = 1; // Reset streak
+                }
+                appData.stats.lastLogin = today;
+                saveToLocal();
+            }
+            applyTheme(appData.settings.theme);
+        }
+
+        function saveToLocal() {
+            localStorage.setItem('lexiLearnData', JSON.stringify(appData));
+            updateDashboardStats();
+        }
+
+        /* --- NAVIGATION & UI LOGIC --- */
+        const views = document.querySelectorAll('.view');
+        const navItems = document.querySelectorAll('.nav-item');
+        const pageTitle = document.getElementById('page-title');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const target = item.getAttribute('data-target');
+                // Active nav
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+                // Show view
+                views.forEach(v => v.classList.remove('active'));
+                document.getElementById(`view-${target}`).classList.add('active');
+                pageTitle.innerText = item.innerText;
+                
+                // Specific view renders
+                if(target === 'units') renderUnits();
+                if(target === 'vocab') renderVocab();
+                if(target === 'flashcard') setupFlashcardView();
+                if(target === 'quiz') setupQuizView();
+                if(target === 'grammar') renderGrammar();
+                if(target === 'dashboard') updateDashboardStats();
+                
+                // Close mobile sidebar if open
+                document.getElementById('sidebar').classList.remove('open');
+            });
+        });
+
+        document.getElementById('menu-btn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('open');
+        });
+
+        /* --- THEME TOGGLE --- */
+        const themeBtn = document.getElementById('theme-toggle');
+        function applyTheme(theme) {
+            if(theme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            } else {
+                document.body.removeAttribute('data-theme');
+                themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            }
+        }
+        themeBtn.addEventListener('click', () => {
+            appData.settings.theme = appData.settings.theme === 'light' ? 'dark' : 'light';
+            saveToLocal();
+            applyTheme(appData.settings.theme);
+        });
+
+        /* --- MODAL LOGIC --- */
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { 
+            document.getElementById(id).classList.remove('active'); 
+            // Clear inputs inside modal
+            const inputs = document.getElementById(id).querySelectorAll('input, textarea');
+            inputs.forEach(inpt => inpt.value = '');
+        }
+
+        /* --- TEXT TO SPEECH --- */
+        function speakWord(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Trình duyệt không hỗ trợ Text-to-Speech");
+            }
+        }
+
+        /* --- DASHBOARD --- */
+        function updateDashboardStats() {
+            document.getElementById('stat-total-words').innerText = appData.words.length;
+            const learnedCount = appData.words.filter(w => w.learned).length;
+            document.getElementById('stat-learned').innerText = learnedCount;
+            document.getElementById('stat-streak').innerText = appData.stats.streak;
+            
+            const totalQ = appData.stats.quizTaken;
+            const correctQ = appData.stats.quizCorrect;
+            const acc = totalQ === 0 ? 0 : Math.round((correctQ / totalQ) * 100);
+            document.getElementById('stat-accuracy').innerText = acc + '%';
+        }
+
+        /* --- UNIT MANAGEMENT --- */
+        function renderUnits() {
+            const list = document.getElementById('unit-list');
+            const search = document.getElementById('search-unit').value.toLowerCase();
+            list.innerHTML = '';
+            
+            const filteredUnits = appData.units.filter(u => u.name.toLowerCase().includes(search));
+            
+            filteredUnits.forEach(unit => {
+                const wordCount = appData.words.filter(w => w.unitId === unit.id).length;
+                const html = `
+                    <div class="card">
+                        <h3 style="color: var(--primary); margin-bottom: 10px;">${unit.name}</h3>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">${unit.desc}</p>
+                        <div style="font-size: 14px; font-weight: 500; margin-bottom: 15px;">Số từ vựng: ${wordCount}</div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-outline" onclick="editUnit(${unit.id})" style="padding: 5px 10px; font-size: 12px;"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn btn-danger" onclick="deleteUnit(${unit.id})" style="padding: 5px 10px; font-size: 12px;"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+                list.innerHTML += html;
+            });
+            updateUnitSelects();
+        }
+
+        document.getElementById('search-unit').addEventListener('input', renderUnits);
+
+        function saveUnit() {
+            const id = document.getElementById('unit-id').value;
+            const name = document.getElementById('unit-name').value.trim();
+            const desc = document.getElementById('unit-desc').value.trim();
+            
+            if(!name) return alert("Vui lòng nhập tên Unit");
+
+            if(id) {
+                const unit = appData.units.find(u => u.id == id);
+                unit.name = name;
+                unit.desc = desc;
+            } else {
+                appData.units.push({ id: Date.now(), name, desc });
+            }
+            saveToLocal();
+            renderUnits();
+            closeModal('unitModal');
+        }
+
+        function editUnit(id) {
+            const unit = appData.units.find(u => u.id == id);
+            document.getElementById('unit-id').value = unit.id;
+            document.getElementById('unit-name').value = unit.name;
+            document.getElementById('unit-desc').value = unit.desc;
+            document.getElementById('unitModalTitle').innerText = "Sửa Unit";
+            openModal('unitModal');
+        }
+
+        function deleteUnit(id) {
+            if(confirm("Bạn có chắc muốn xóa Unit này? Các từ vựng thuộc Unit cũng sẽ bị xóa.")) {
+                appData.units = appData.units.filter(u => u.id != id);
+                appData.words = appData.words.filter(w => w.unitId != id);
+                saveToLocal();
+                renderUnits();
+            }
+        }
+
+        function updateUnitSelects() {
+            const selects = [document.getElementById('word-unit'), document.getElementById('filter-unit-vocab'), document.getElementById('fc-unit-select'), document.getElementById('quiz-unit-select')];
+            
+            let optionsHTML = '';
+            appData.units.forEach(u => {
+                optionsHTML += `<option value="${u.id}">${u.name}</option>`;
+            });
+
+            selects.forEach(sel => {
+                if(sel.id !== 'word-unit') {
+                    sel.innerHTML = '<option value="all">Tất cả Unit</option>' + optionsHTML;
+                } else {
+                    sel.innerHTML = optionsHTML;
+                }
+            });
+        }
+
+        /* --- VOCABULARY MANAGEMENT --- */
+        function renderVocab() {
+            const list = document.getElementById('vocab-list');
+            const search = document.getElementById('search-vocab').value.toLowerCase();
+            const filterUnit = document.getElementById('filter-unit-vocab').value;
+            
+            list.innerHTML = '';
+            
+            let filteredWords = appData.words.filter(w => 
+                (w.word.toLowerCase().includes(search) || w.meaning.toLowerCase().includes(search)) &&
+                (filterUnit === 'all' || w.unitId == filterUnit)
+            );
+
+            filteredWords.forEach(w => {
+                const unitName = appData.units.find(u => u.id == w.unitId)?.name || 'Unknown Unit';
+                const html = `
+                    <div class="card vocab-card" style="${w.learned ? 'border-left: 4px solid var(--success);' : ''}">
+                        <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 5px;">${unitName}</div>
+                        <div class="vocab-word">
+                            <span>${w.word} <button class="icon-btn" onclick="speakWord('${w.word.replace(/'/g, "\\'")}')" style="font-size: 16px;"><i class="fa-solid fa-volume-high"></i></button></span>
+                            <button class="icon-btn" onclick="toggleFav(${w.id})" style="color: ${w.fav ? 'var(--warning)' : 'var(--text-muted)'};"><i class="fa-solid fa-star"></i></button>
+                        </div>
+                        <div class="vocab-ipa">${w.ipa} <span class="vocab-pos">${w.pos}</span></div>
+                        <div class="vocab-meaning">${w.meaning}</div>
+                        ${w.example ? `<div class="vocab-example">"${w.example}"</div>` : ''}
+                        
+                        <div class="vocab-actions">
+                            <button class="btn btn-outline" onclick="toggleLearned(${w.id})" style="flex:1; padding: 5px; font-size: 12px; border-color: ${w.learned?'var(--success)':'var(--primary)'}; color: ${w.learned?'var(--success)':'var(--primary)'};">
+                                ${w.learned ? '<i class="fa-solid fa-check-double"></i> Đã thuộc' : '<i class="fa-solid fa-check"></i> Đánh dấu thuộc'}
+                            </button>
+                            <button class="btn btn-outline" onclick="editWord(${w.id})" style="padding: 5px 10px; font-size: 12px;"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn btn-danger" onclick="deleteWord(${w.id})" style="padding: 5px 10px; font-size: 12px;"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+                list.innerHTML += html;
+            });
+        }
+
+        document.getElementById('search-vocab').addEventListener('input', renderVocab);
+        document.getElementById('filter-unit-vocab').addEventListener('change', renderVocab);
+
+        function saveWord() {
+            const id = document.getElementById('word-id').value;
+            const unitId = parseInt(document.getElementById('word-unit').value);
+            const word = document.getElementById('word-en').value.trim();
+            const ipa = document.getElementById('word-ipa').value.trim();
+            const pos = document.getElementById('word-pos').value;
+            const meaning = document.getElementById('word-vi').value.trim();
+            const example = document.getElementById('word-ex').value.trim();
+
+            if(!word || !meaning || isNaN(unitId)) return alert("Vui lòng nhập đủ thông tin bắt buộc và chọn Unit");
+
+            if(id) {
+                const w = appData.words.find(w => w.id == id);
+                w.unitId = unitId; w.word = word; w.ipa = ipa; w.pos = pos; w.meaning = meaning; w.example = example;
+            } else {
+                appData.words.push({ id: Date.now(), unitId, word, ipa, pos, meaning, example, learned: false, fav: false });
+            }
+            saveToLocal();
+            renderVocab();
+            closeModal('wordModal');
+        }
+
+        function editWord(id) {
+            const w = appData.words.find(w => w.id == id);
+            document.getElementById('word-id').value = w.id;
+            document.getElementById('word-unit').value = w.unitId;
+            document.getElementById('word-en').value = w.word;
+            document.getElementById('word-ipa').value = w.ipa;
+            document.getElementById('word-pos').value = w.pos;
+            document.getElementById('word-vi').value = w.meaning;
+            document.getElementById('word-ex').value = w.example;
+            document.getElementById('wordModalTitle').innerText = "Sửa Từ Vựng";
+            openModal('wordModal');
+        }
+
+        function deleteWord(id) {
+            if(confirm("Xóa từ vựng này?")) {
+                appData.words = appData.words.filter(w => w.id != id);
+                saveToLocal();
+                renderVocab();
+            }
+        }
+
+        function toggleLearned(id) {
+            const w = appData.words.find(w => w.id == id);
+            w.learned = !w.learned;
+            saveToLocal();
+            renderVocab();
+        }
+
+        function toggleFav(id) {
+            const w = appData.words.find(w => w.id == id);
+            w.fav = !w.fav;
+            saveToLocal();
+            renderVocab();
+        }
+
+        /* --- FLASHCARD MODE --- */
+        let fcWords = [];
+        let fcIndex = 0;
+        const fcCard = document.getElementById('fc-card');
+
+        function setupFlashcardView(forceList = null) {
+            const unitFilter = document.getElementById('fc-unit-select').value;
+            if (forceList) {
+                fcWords = forceList;
+            } else {
+                fcWords = unitFilter === 'all' ? [...appData.words] : appData.words.filter(w => w.unitId == unitFilter);
+            }
+            
+            // Shuffle
+            fcWords = fcWords.sort(() => Math.random() - 0.5);
+            fcIndex = 0;
+            fcCard.classList.remove('flipped');
+            renderCurrentFlashcard();
+        }
+
+        document.getElementById('fc-unit-select').addEventListener('change', () => setupFlashcardView());
+
+        function renderCurrentFlashcard() {
+            if(fcWords.length === 0) {
+                document.getElementById('fc-word').innerText = "Trống";
+                document.getElementById('fc-ipa').innerText = "Vui lòng thêm từ vựng";
+                document.getElementById('fc-meaning').innerText = "";
+                return;
+            }
+            const w = fcWords[fcIndex];
+            document.getElementById('fc-word').innerText = w.word;
+            document.getElementById('fc-ipa').innerText = w.ipa;
+            document.getElementById('fc-meaning').innerText = w.meaning;
+            document.getElementById('fc-pos').innerText = w.pos;
+            document.getElementById('fc-example').innerText = w.example ? `"${w.example}"` : '';
+        }
+
+        fcCard.addEventListener('click', () => {
+            if(fcWords.length > 0) fcCard.classList.toggle('flipped');
+        });
+
+        document.getElementById('fc-next').addEventListener('click', () => {
+            if(fcWords.length === 0) return;
+            fcCard.classList.remove('flipped');
+            setTimeout(() => {
+                fcIndex = (fcIndex + 1) % fcWords.length;
+                renderCurrentFlashcard();
+            }, 150); // Wait for unflip animation
+        });
+
+        document.getElementById('fc-prev').addEventListener('click', () => {
+            if(fcWords.length === 0) return;
+            fcCard.classList.remove('flipped');
+            setTimeout(() => {
+                fcIndex = (fcIndex - 1 + fcWords.length) % fcWords.length;
+                renderCurrentFlashcard();
+            }, 150);
+        });
+
+        document.getElementById('fc-play-audio').addEventListener('click', () => {
+            if(fcWords.length > 0) speakWord(fcWords[fcIndex].word);
+        });
+
+        /* --- QUIZ MODE --- */
+        let quizWords = [];
+        let currentQIndex = 0;
+        let score = 0;
+
+        function setupQuizView() {
+            document.getElementById('quiz-setup').style.display = 'block';
+            document.getElementById('quiz-active').style.display = 'none';
+            document.getElementById('quiz-result').style.display = 'none';
+        }
+
+        document.getElementById('btn-start-quiz').addEventListener('click', () => {
+            const unit = document.getElementById('quiz-unit-select').value;
+            quizWords = unit === 'all' ? [...appData.words] : appData.words.filter(w => w.unitId == unit);
+            
+            if(quizWords.length < 4) {
+                return alert("Cần ít nhất 4 từ vựng trong Unit để tạo bài Quiz!");
+            }
+
+            quizWords = quizWords.sort(() => Math.random() - 0.5).slice(0, 10); // Max 10 qs
+            currentQIndex = 0;
+            score = 0;
+            
+            document.getElementById('quiz-setup').style.display = 'none';
+            document.getElementById('quiz-active').style.display = 'block';
+            renderQuizQuestion();
+        });
+
+        function renderQuizQuestion() {
+            document.getElementById('btn-next-q').style.display = 'none';
+            document.getElementById('quiz-progress').innerText = `Câu ${currentQIndex + 1}/${quizWords.length}`;
+            document.getElementById('quiz-score').innerText = `Điểm: ${score}`;
+            
+            const correctWord = quizWords[currentQIndex];
+            document.getElementById('quiz-q-text').innerText = correctWord.word;
+
+            // Generate options
+            let options = [correctWord];
+            let otherWords = appData.words.filter(w => w.id !== correctWord.id).sort(() => Math.random() - 0.5).slice(0, 3);
+            options = options.concat(otherWords).sort(() => Math.random() - 0.5);
+
+            const container = document.getElementById('quiz-options-container');
+            container.innerHTML = '';
+            
+            options.forEach(opt => {
+                const div = document.createElement('div');
+                div.className = 'quiz-option';
+                div.innerText = opt.meaning;
+                div.onclick = () => handleQuizAnswer(div, opt.id === correctWord.id);
+                container.appendChild(div);
+            });
+        }
+
+        function handleQuizAnswer(element, isCorrect) {
+            // Disable all clicks
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+
+            if(isCorrect) {
+                element.classList.add('correct');
+                score++;
+                document.getElementById('quiz-score').innerText = `Điểm: ${score}`;
+            } else {
+                element.classList.add('wrong');
+                // find correct and highlight
+                options.forEach(opt => {
+                    if(opt.innerText === quizWords[currentQIndex].meaning) opt.classList.add('correct');
+                });
+            }
+            
+            document.getElementById('btn-next-q').style.display = 'block';
+        }
+
+        document.getElementById('btn-next-q').addEventListener('click', () => {
+            currentQIndex++;
+            if(currentQIndex < quizWords.length) {
+                renderQuizQuestion();
+            } else {
+                endQuiz();
+            }
+        });
+
+        function endQuiz() {
+            document.getElementById('quiz-active').style.display = 'none';
+            document.getElementById('quiz-result').style.display = 'block';
+            document.getElementById('final-score').innerText = `${score}/${quizWords.length}`;
+            
+            appData.stats.quizTaken += quizWords.length;
+            appData.stats.quizCorrect += score;
+            saveToLocal();
+        }
+
+        function resetQuizSetup() {
+            setupQuizView();
+        }
+
+        /* --- GRAMMAR SECTION --- */
+        function renderGrammar() {
+            const list = document.getElementById('grammar-list');
+            list.innerHTML = '';
+            appData.grammar.forEach(g => {
+                const html = `
+                    <div class="card">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">${g.title}</h3>
+                        <div style="background: var(--bg-color); padding: 10px; border-radius: 8px; font-family: monospace; color: var(--danger); font-weight: 600; margin-bottom: 10px;">${g.formula}</div>
+                        <p style="font-style: italic; color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">Ví dụ: "${g.example}"</p>
+                        <button class="btn btn-danger" onclick="deleteGrammar(${g.id})" style="padding: 5px 10px; font-size: 12px;"><i class="fa-solid fa-trash"></i> Xóa</button>
+                    </div>
+                `;
+                list.innerHTML += html;
+            });
+        }
+
+        function saveGrammar() {
+            const title = document.getElementById('grammar-name').value.trim();
+            const formula = document.getElementById('grammar-formula').value.trim();
+            const example = document.getElementById('grammar-ex').value.trim();
+            if(!title || !formula) return alert("Vui lòng nhập tên và công thức");
+            
+            appData.grammar.push({ id: Date.now(), title, formula, example });
+            saveToLocal();
+            renderGrammar();
+            closeModal('grammarModal');
+        }
+
+        function deleteGrammar(id) {
+            if(confirm("Xóa điểm ngữ pháp này?")) {
+                appData.grammar = appData.grammar.filter(g => g.id != id);
+                saveToLocal();
+                renderGrammar();
+            }
+        }
+
+        /* --- REVIEW MODE --- */
+        function startReview(type) {
+            let reviewWords = [];
+            if(type === 'unlearned') {
+                reviewWords = appData.words.filter(w => !w.learned);
+            } else if (type === 'favorite') {
+                reviewWords = appData.words.filter(w => w.fav);
+            }
+            
+            if(reviewWords.length === 0) {
+                return alert("Tuyệt vời! Không có từ vựng nào trong danh sách này để ôn tập.");
+            }
+
+            // Redirect to Flashcard view with filtered words
+            navItems.forEach(nav => nav.classList.remove('active'));
+            document.querySelector('[data-target="flashcard"]').classList.add('active');
+            views.forEach(v => v.classList.remove('active'));
+            document.getElementById('view-flashcard').classList.add('active');
+            pageTitle.innerText = "Ôn tập Flashcards";
+            
+            setupFlashcardView(reviewWords);
+        }
+
+        /* --- SETTINGS & DATA EXPORT/IMPORT --- */
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", "lexilearn_backup.json");
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    if(importedData.words && importedData.units) {
+                        appData = importedData;
+                        saveToLocal();
+                        alert("Nhập dữ liệu thành công! Trang sẽ tự tải lại.");
+                        location.reload();
+                    } else {
+                        alert("File JSON không hợp lệ.");
+                    }
+                } catch (err) {
+                    alert("Lỗi đọc file JSON.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetData() {
+            if(confirm("CẢNH BÁO: Toàn bộ dữ liệu của bạn sẽ bị xóa sạch và quay về mặc định. Không thể hoàn tác. Bạn chắc chắn chứ?")) {
+                localStorage.removeItem('lexiLearnData');
+                location.reload();
+            }
+        }
+
+        /* --- POMODORO TIMER --- */
+        let pomoInterval;
+        let timeLeft = 25 * 60; // 25 mins
+        let isRunning = false;
+        const pomoDisplay = document.getElementById('pomo-time');
+
+        function updatePomoDisplay() {
+            const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const s = (timeLeft % 60).toString().padStart(2, '0');
+            pomoDisplay.innerText = `${m}:${s}`;
+        }
+
+        document.getElementById('pomo-start').addEventListener('click', () => {
+            if(isRunning) return;
+            isRunning = true;
+            pomoInterval = setInterval(() => {
+                if(timeLeft > 0) {
+                    timeLeft--;
+                    updatePomoDisplay();
+                } else {
+                    clearInterval(pomoInterval);
+                    isRunning = false;
+                    alert("Hết thời gian Pomodoro! Hãy nghỉ ngơi một chút nhé.");
+                    timeLeft = 25 * 60;
+                    updatePomoDisplay();
+                }
+            }, 1000);
+        });
+
+        document.getElementById('pomo-pause').addEventListener('click', () => {
+            clearInterval(pomoInterval);
+            isRunning = false;
+        });
+
+        document.getElementById('pomo-reset').addEventListener('click', () => {
+            clearInterval(pomoInterval);
+            isRunning = false;
+            timeLeft = 25 * 60;
+            updatePomoDisplay();
+        });
+
+        /* --- INIT APP --- */
+        window.onload = () => {
+            initData();
+            updateUnitSelects();
+            renderUnits();
+            renderVocab();
+            updateDashboardStats();
+            updatePomoDisplay();
+        };
+
+    </script>
+</body>
+</html>
